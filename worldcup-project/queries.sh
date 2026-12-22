@@ -1,7 +1,7 @@
 #! /bin/bash
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_FILE="$(dirname -- "$SCRIPT_DIR")/.psql_config.sh"
+CONFIG_FILE="$(dirname -- "$SCRIPT_DIR")/.worldcup_config.sh"
 source "$CONFIG_FILE"
 
 PSQL="$PSQL_QUERY"
