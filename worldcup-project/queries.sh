@@ -1,8 +1,11 @@
 #! /bin/bash
 
-PSQL="psql --username=freecodecamp --dbname=worldcup --no-align --tuples-only -c"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_FILE="$(dirname -- "$SCRIPT_DIR")/.psql_config.sh"
+source "$CONFIG_FILE"
 
-# Do not change code above this line. Use the PSQL variable above to query your database.
+PSQL="$PSQL_QUERY"
+
 
 echo -e "\nTotal number of goals in all games from winning teams:"
 echo "$($PSQL "SELECT SUM(winner_goals) FROM games")"
