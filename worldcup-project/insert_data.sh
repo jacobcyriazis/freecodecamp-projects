@@ -2,13 +2,9 @@
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_FILE="$(dirname -- "$SCRIPT_DIR")/.psql_config.sh"
-
-if [[ ! -f "$CONFIG_FILE" ]]; then
-  echo "Missing config file: $CONFIG_FILE" >&2
-  exit 1
-fi
-
 source "$CONFIG_FILE" "$1"
+
+PSQL="$PSQL_TEST_OR_PROD"
 
 # VARIABLES
 ALL_TEAMS=$(mawk -F ',' 'NR > 1 {print $3; print $4}' games.csv | sort -u)
