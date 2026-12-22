@@ -1,20 +1,15 @@
-#! /bin/bash
+#!/usr/bin/env bash
 
-if [[ $1 == "test" ]]
-then
-  PSQL="psql --username=postgres --dbname=worldcuptest -t --no-align -c"
-else
-  PSQL="psql --username=freecodecamp --dbname=worldcup -t --no-align -c"
-fi
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_FILE="$(dirname -- "$SCRIPT_DIR")/.psql_config.sh"
+source "$CONFIG_FILE" "$1"
 
+PSQL="$PSQL_TEST_OR_PROD"
 
 RESET() {
-
-  #start fresh each time
   RESET_TABLES=$($PSQL "TRUNCATE TABLE teams, games")
   RESET_TEAM_IDS=$($PSQL "ALTER SEQUENCE teams_team_id_seq RESTART WITH 1;")
   RESET_GAME_IDS=$($PSQL "ALTER SEQUENCE games_game_id_seq RESTART WITH 1;")
-
 }
 
 RESET
